@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import img25 from '../images/25.png';
+import img26 from '../images/26.png';
+import bg_tile from '../images/bg_tile.png';
 ---
 
 <html lang="en">
@@ -12,18 +14,42 @@ import img25 from '../images/25.png';
     <style>
       body {
         margin: 0px;
-        background: #004831;
+        background: #127958;
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         height: 100svh;
       }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-image: var(--bg-tile);
+        background-repeat: repeat;
+        background-size: 500px 500px;
+        opacity: 0.08;
+        pointer-events: none;
+        mix-blend-mode: plus-lighter;
+      }
+      .logo {
+        padding: 80px;
+        position: relative;
+        z-index: 1;
+      }
+      @media (max-width: 767px) and (orientation: portrait) {
+        body {
+          flex-direction: column;
+        }
+        .logo {
+          padding: 30px;
+        }
+      }
     </style>
   </head>
-  <body>
-    <a href="25/SW">
-      <!-- `alt` is mandatory on the Image component -->
-      <Image src={img25} alt="" width="230" height="200" quality="max">
-    </a>
+  <body style={`--bg-tile: url("${bg_tile.src}")`}>
+    <a href="25/SW" class="logo"><Image src={img25} alt="" width="230" height="200" quality="max"></Image></a>
+    <a href="26/SW" class="logo"><Image src={img26} alt="" width="262" height="200" quality="max"></Image></a>
   </body>
 </html>
