@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build:25": "cd 25/SW && npm run build && cd ../..",
-    "build": "npm run build:25 && astro build && cpx \"25/SW/dist/**\" dist/25/SW/",
+    "build:26": "cd 26/SW && npm run build && cd ../..",
+    "build": "npm run build:25 && npm run build:26 && astro build && cpx \"25/SW/dist/**\" dist/25/SW/ && cpx \"26/SW/dist/**\" dist/26/SW/",
     "preview": "astro preview",
     "astro": "astro"
   },
