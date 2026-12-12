@@ -26,3 +26,6 @@ pnpm-debug.log*
 # VS Code workspace
 .vscode
 *.code-workspace
+
+# Big fusion files
+*.f3d
